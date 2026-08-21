@@ -4,9 +4,9 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { company } from "@/content/company";
 import { sectors } from "@/content/sectors";
 import { capabilities, differentiators } from "@/content/capabilities";
-import { certifications } from "@/content/certifications";
 import { caseStudies } from "@/content/caseStudies";
 import { Reveal } from "@/components/reveal";
+import { CertificationLogos } from "@/components/certification-logos";
 import {
   ButtonLink,
   Container,
@@ -76,21 +76,10 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 2. Regulatory alignment band. Marks only, no captions. */}
-      <section className="border-b border-hairline bg-bone-dim py-12">
+      {/* 2. Regulatory alignment: official certification logos */}
+      <section className="border-b border-hairline bg-bone-dim py-14">
         <Container>
-          <div className="text-center mb-6">
-            <Eyebrow className="justify-center text-xs">Regulatory alignment</Eyebrow>
-          </div>
-          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 lg:gap-x-16">
-            {certifications.map((c) => (
-              <li key={c.abbr}>
-                <span className="font-mono text-xs font-semibold tracking-widest text-ink">
-                  {c.abbr}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <CertificationLogos />
         </Container>
       </section>
 
