@@ -15,13 +15,13 @@ export const company = {
   phone: "+234 (0) 802 655 3838",
   phoneHref: "+2348026553838",
   hours: "Monday to Friday, 9:00 AM to 5:00 PM WAT",
-  /** TODO(client): confirm live domain. Brand doc uses redplanetglobal.com; signage mockup shows redplanet.com. */
+  /** Live domain: redplanetglobal.net */
   emails: {
-    general: "info@redplanetglobal.com",
-    healthcare: "healthcare@redplanetglobal.com",
-    agriculture: "agriculture@redplanetglobal.com",
-    mining: "mining@redplanetglobal.com",
-    construction: "construction@redplanetglobal.com",
+    general: "info@redplanetglobal.net",
+    healthcare: "healthcare@redplanetglobal.net",
+    agriculture: "agriculture@redplanetglobal.net",
+    mining: "mining@redplanetglobal.net",
+    construction: "construction@redplanetglobal.net",
   },
   responsePromise: "Our team responds within 24 business hours.",
 } as const;

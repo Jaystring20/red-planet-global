@@ -26,7 +26,7 @@ const mono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const siteUrl = "https://redplanetglobal.com";
+const siteUrl = "https://redplanetglobal.net";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

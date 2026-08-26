@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { templatedSectorSlugs } from "@/content/sectors";
 
-const base = "https://redplanetglobal.com";
+const base = "https://redplanetglobal.net";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
