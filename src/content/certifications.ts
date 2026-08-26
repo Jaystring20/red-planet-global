@@ -39,14 +39,14 @@ export const certifications: Certification[] = [
     full: "Medical Devices Quality Management Systems",
     scope: "Healthcare",
     note: "Internal quality processes mapped to the standard.",
-    logo: "/img/certifications/iso-13485.webp",
+    logo: "/img/certifications/iso13485.webp",
   },
   {
     abbr: "ISO 9001",
     full: "Quality Management Systems, 2015 revision",
     scope: "All sectors",
     note: "Operational quality management framework.",
-    logo: "/img/certifications/iso-9001.webp",
+    logo: "/img/certifications/iso9001.webp",
   },
   {
     abbr: "NNRA",
