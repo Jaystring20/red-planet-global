@@ -26,6 +26,17 @@
   --radius-surface: 4px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-cert-marquee: cert-marquee 28s linear infinite;
+
+  @keyframes cert-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 :root {

@@ -1,12 +1,20 @@
+"use client";
+
 import Image from "next/image";
+import { useReducedMotion } from "motion/react";
 import { certifications } from "@/content/certifications";
 
 /**
- * Professional certification logos grid.
- * Displays official regulatory body logos with proper spacing, alignment, and accessibility.
- * Responsive: 6 columns on desktop, 3 on tablet, 2 on mobile.
+ * Professional certification logos carousel.
+ * Displays official regulatory body logos in a single-row, auto-scrolling
+ * marquee to save vertical space instead of stacking into multiple rows.
+ * Loops seamlessly, pauses on hover/focus, and freezes for reduced-motion users.
  */
 export function CertificationLogos() {
+  const reduce = useReducedMotion();
+  // Duplicate the list once so the CSS marquee can loop seamlessly at -50%.
+  const track = [...certifications, ...certifications];
+
   return (
     <div className="w-full">
       {/* Header */}
@@ -19,38 +27,46 @@ export function CertificationLogos() {
         </p>
       </div>
 
-      {/* Logo Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 items-center justify-items-center">
-        {certifications.map((cert) => (
-          <div
-            key={cert.abbr}
-            className="group flex flex-col items-center gap-3 p-4 rounded-[4px] transition-all hover:bg-bone-dim"
-            title={cert.full}
-          >
-            {/* Logo Image */}
-            <div className="relative h-20 w-full flex items-center justify-center">
-              <Image
-                src={cert.logo}
-                alt={`${cert.abbr} certification logo`}
-                width={120}
-                height={120}
-                className="max-h-20 w-auto object-contain"
-                priority={false}
-              />
-            </div>
-
-            {/* Logo Label */}
-            <div className="text-center">
-              <div className="text-xs font-semibold text-ink group-hover:text-signal transition-colors">
+      {/* Logo Carousel */}
+      <div
+        className="group/track relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        role="list"
+        aria-label="Regulatory certifications and standards"
+      >
+        <div
+          className={
+            reduce
+              ? "flex items-center gap-14 flex-wrap justify-center"
+              : "flex w-max items-center gap-14 animate-cert-marquee group-hover/track:[animation-play-state:paused] motion-reduce:animate-none"
+          }
+        >
+          {(reduce ? certifications : track).map((cert, i) => (
+            <div
+              key={`${cert.abbr}-${i}`}
+              role="listitem"
+              className="group flex flex-col items-center gap-2.5 shrink-0"
+              title={cert.full}
+            >
+              <div className="relative h-14 w-24 flex items-center justify-center">
+                <Image
+                  src={cert.logo}
+                  alt={`${cert.abbr} certification logo`}
+                  width={96}
+                  height={56}
+                  className="max-h-14 w-auto object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
+                  priority={false}
+                />
+              </div>
+              <div className="text-[11px] font-semibold text-graphite group-hover:text-signal transition-colors">
                 {cert.abbr}
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       {/* Compliance Note */}
-      <p className="text-xs text-graphite text-center mt-8">
+      <p className="text-xs text-graphite text-center mt-6">
         Red Planet Global maintains alignment with these frameworks and holds relevant certifications across operational sectors.
       </p>
     </div>
