@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Red Planet Global
 
-## Getting Started
+Corporate website for **Red Planet Global Concepts Limited**, a Nigerian company working across healthcare, agriculture, mining and construction.
 
-First, run the development server:
+**Live site:** [redplanetglobal.net](https://redplanetglobal.net)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## The problem
+
+Four industries sit under one company. Each buyer needs to find their own sector quickly, without the company looking scattered.
+
+## What we built
+
+- **Four sector sections.** Healthcare has its own page; agriculture, mining and construction share one template.
+- **Shared capabilities page** that ties the four sectors together.
+- **Sector-routed contact form.** Each enquiry goes to the inbox for its sector, with a general inbox for everything else.
+- **Search basics:** generated sitemap and robots file.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Next.js (App Router), React, TypeScript |
+| Styling and motion | Tailwind CSS, Motion |
+| Forms | Server Actions, Zod validation, honeypot spam check |
+| Data | Supabase (PostgreSQL) with row-level security |
+| Email | Resend |
+
+## How it is organised
+
+```
+src/app/        Pages, contact form and its server action
+src/content/    Company, sector and capability content, kept apart from layout
+supabase/       Database migration for enquiries
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The enquiry form saves to the database and sends an email. If one fails, the other still captures the enquiry. If both fail, the visitor is told and given a phone number and email address.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run it locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-## Learn More
+Then open <http://localhost:3000>. The site runs without any keys, but the contact form needs Supabase or Resend set up in `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+## Credits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Designed and built by [Digital Creatives Hub Ltd](https://www.digitalcreativeshubltd.com/our-work).
